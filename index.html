@@ -8,12 +8,12 @@
   <div id="app"></div>
 
   <script>
-    fetch("precifica-backend-production.up.railway.app")
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById("app").innerHTML =
-          data.map(p => `<p>${p.nome} - R$ ${p.preco_loja}</p>`).join("");
-      });
-  </script>
+  fetch("https://precifica-backend-production.up.railway.app/produtos")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("app").innerHTML =
+        data.map(p => `<p>${p.nome} - R$ ${p.preco_loja}</p>`).join("");
+    });
+</script>
 </body>
 </html>
